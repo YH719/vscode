@@ -438,7 +438,7 @@
 	<body>
 	<div id="spot-background" aria-hidden="true">
 		<div id="spot-background-image">
-			<img id="spot-question-image" src="images/02-01.png" alt="">
+			<img id="spot-question-image" src="images/02-01.jpg" alt="">
 		</div>
 	</div>
 	<svg id="pin-guidance" class="pin-guidance" aria-hidden="true">
@@ -519,7 +519,7 @@
 		<p class="spot-feedback-title">FINAL STAGE / ANSWER CHECK</p>
 		<h2 id="spot-feedback-count" class="spot-feedback-count"></h2>
 		<p id="spot-feedback-points" class="spot-feedback-points"></p>
-		<div class="spot-feedback-image"><img id="spot-feedback-image" src="images/02-01.png" alt="問題箇所と正解位置の風景"><div id="feedback-markers"></div></div>
+		<div class="spot-feedback-image"><img id="spot-feedback-image" src="images/02-01.jpg" alt="問題箇所と正解位置の風景"><div id="feedback-markers"></div></div>
 		<p class="feedback-legend">緑: 発見　赤: 見逃し</p>
 		<button id="show-results-button" class="show-results-button" type="button">次の問題へ</button>
 	</section>
@@ -614,9 +614,9 @@
 		const feedbackMarkers = document.querySelector('#feedback-markers');
 		const showResultsButton = document.querySelector('#show-results-button');
 		const spotQuestions = [
-			{ image: 'images/02-01.png', targets: [{ x: 78, y: 31 }, { x: 28, y: 36 }] },
-			{ image: 'images/02-02.png', targets: [{ x: 39, y: 41 }] },
-			{ image: 'images/02-03.png', targets: [{ x: 19, y: 43 }, { x: 48, y: 52 }, { x: 86, y: 29 }] }
+			{ image: 'images/02-01.jpg', targets: [{ x: 78, y: 31 }, { x: 28, y: 36 }] },
+			{ image: 'images/02-02.jpg', targets: [{ x: 39, y: 41 }] },
+			{ image: 'images/02-03.jpg', targets: [{ x: 19, y: 43 }, { x: 48, y: 52 }, { x: 86, y: 29 }] }
 		];
 		const spotMaxScore = spotQuestions.reduce((total, question) => total + question.targets.length, 0);
 		const spotPrompt = '危険なところをタップしてしるしをつけよう';
