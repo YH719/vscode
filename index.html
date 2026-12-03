@@ -59,7 +59,7 @@
 		body.show-final-results { background: #111827; }
 		body.show-final-results::before { background: none; opacity: 0; }
 		#spot-background { display: none; position: fixed; inset: 0; z-index: 1; overflow: hidden; }
-		body.phase-spot #spot-background { display: block; }
+		body.phase-spot #spot-background { display: block; top: var(--spot-image-top, 0px); bottom: var(--spot-image-bottom, 0px); }
 		#spot-background-image { position: absolute; inset: 0; cursor: crosshair; }
 		#spot-background-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: saturate(1.05) contrast(1.1); pointer-events: none; }
 		main {
@@ -104,12 +104,12 @@
 		.turn-label { display: block; max-width: 100%; color: var(--accent); font-size: 19px; font-weight: 900; overflow-wrap: anywhere; text-align: center; }
 		.pin-instructions { color: #fff; font-size: 14px; font-weight: 700; }
 		.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-		.pin-tray { display: flex; gap: 10px; margin: 0 auto; }
+		.pin-tray { display: flex; gap: 10px; min-height: 76px; margin: 0 auto; }
 		.player-pin { position: relative; z-index: 4; display: grid; place-items: center; width: 76px; min-width: 76px; max-width: 76px; height: 76px; min-height: 76px; padding: 8px; border: 3px solid rgba(255, 226, 128, .98); border-radius: 50%; color: #4a2d00; background: radial-gradient(circle at 30% 25%, rgba(255, 244, 168, .98), rgba(255, 193, 7, .94) 48%, rgba(161, 98, 0, .96)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.62), inset 0 0 0 5px rgba(120,72,8,.38), inset 0 5px 8px rgba(255,255,255,.42), 0 5px 0 #704810, 0 8px 12px rgba(0,0,0,.35); font: inherit; font-size: 12px; font-weight: 900; line-height: 1.05; text-align: center; overflow-wrap: anywhere; touch-action: none; user-select: none; }
 		.player-pin[hidden] { display: none; }
 		.player-pin.is-dragging { position: fixed; z-index: 30; transform: translate(-50%, -50%) scale(1.12); pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 0 5px rgba(120,72,8,.36), 0 10px 24px rgba(0,0,0,.5); }
-		.placed-pins { display: flex; justify-content: center; gap: 6px; min-height: 0; margin-top: 5px; }
-		.placed-pin { display: grid; place-items: center; width: 42px; min-width: 42px; max-width: 42px; height: 42px; min-height: 42px; padding: 4px; border: 2px solid rgba(255, 226, 128, .98); border-radius: 50%; color: #4a2d00; background: radial-gradient(circle at 30% 25%, rgba(255, 244, 168, .98), rgba(255, 193, 7, .94) 48%, rgba(161, 98, 0, .96)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), inset 0 0 0 3px rgba(120,72,8,.38), 0 2px 0 #704810, 0 3px 5px rgba(0,0,0,.3); font-size: 8px; font-weight: 900; line-height: 1; text-align: center; overflow-wrap: anywhere; }
+		.placed-pins { display: flex; flex-shrink: 0; justify-content: center; gap: 6px; min-height: 42px; margin-top: 5px; }
+		.player-pin.placed-pin { width: 42px; min-width: 42px; max-width: 42px; height: 42px; min-height: 42px; padding: 4px; border-width: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), inset 0 0 0 3px rgba(120,72,8,.38), 0 2px 0 #704810, 0 3px 5px rgba(0,0,0,.3); font-size: 8px; }
 		.pin-guidance { position: fixed; inset: 0; z-index: 3; width: 100vw; height: 100vh; overflow: visible; pointer-events: none; visibility: hidden; }
 		.pin-guidance.is-visible { visibility: visible; }
 		.pin-guidance > path[data-arrow] { opacity: 0; clip-path: inset(0 100% 0 0); filter: drop-shadow(0 2px 4px rgba(0,0,0,.65)); animation: arrow-grow 2.6s cubic-bezier(.42, 0, .58, 1) infinite; }
@@ -124,11 +124,17 @@
 		.answer-submit { display: block; min-width: 88px; min-height: 34px; margin: 7px 0 0 auto; padding: 6px 14px; border: 0; border-radius: 9px; color: #042f2e; background: var(--accent); font: inherit; font-size: 12px; font-weight: 900; }
 		.answer-submit:disabled { opacity: .45; }
 		.answer-controls { display: flex; justify-content: center; min-height: 42px; }
-		.decision-button { min-width: 168px; min-height: 54px; margin: 6px 0 10px; padding: 10px 24px; border: 1px solid rgba(204, 251, 241, .9); border-radius: 15px; color: #042f2e; background: linear-gradient(180deg, #99f6e4 0%, #2dd4bf 58%, #0d9488 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,.65), 0 6px 0 #0f766e, 0 10px 16px rgba(0,0,0,.38); font: inherit; font-size: 17px; font-weight: 900; cursor: pointer; transition: transform .08s ease, box-shadow .08s ease, filter .12s ease; }
+		.decision-button { position: relative; min-width: 168px; min-height: 54px; margin: 6px 0 10px; padding: 10px 24px; border: 1px solid rgba(204, 251, 241, .9); border-radius: 15px; color: #042f2e; background: linear-gradient(180deg, #99f6e4 0%, #2dd4bf 58%, #0d9488 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,.65), 0 6px 0 #0f766e, 0 10px 16px rgba(0,0,0,.38); font: inherit; font-size: 17px; font-weight: 900; cursor: pointer; transition: transform .08s ease, box-shadow .08s ease, filter .12s ease; }
 		.decision-button:disabled { border-color: rgba(203,213,225,.8); color: #334155; background: linear-gradient(180deg, #cbd5e1, #64748b); box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 5px 0 #475569, 0 8px 12px rgba(0,0,0,.32); opacity: .82; cursor: not-allowed; }
+		.decision-button:not(:disabled) { border-color: #fff3bd; color: #4a2d00; background: linear-gradient(180deg, #fff4ad, #fbbf24 60%, #d97706); box-shadow: inset 0 2px 0 rgba(255,255,255,.8), 0 6px 0 #92400e, 0 0 0 4px rgba(251,191,36,.35), 0 0 22px rgba(251,191,36,.75); }
+		.decision-button:not(:disabled)::before, .decision-button:not(:disabled)::after { content: ''; position: absolute; top: 50%; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); transform: translateY(-50%); animation: decision-point 1.2s ease-in-out infinite alternate; }
+		.decision-button:not(:disabled)::before { left: -24px; border-left: 14px solid #fde68a; }
+		.decision-button:not(:disabled)::after { right: -24px; border-right: 14px solid #fde68a; }
+		@keyframes decision-point { from { opacity: .55; } to { opacity: 1; } }
+		@media (prefers-reduced-motion: reduce) { .decision-button:not(:disabled)::before, .decision-button:not(:disabled)::after { animation: none; } }
 		.decision-button:not(:disabled):hover { filter: brightness(1.08); }
 		.decision-button:not(:disabled):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-		.decision-button:not(:disabled):active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 1px 0 #0f766e, 0 3px 6px rgba(0,0,0,.3); }
+		.decision-button:not(:disabled):active { transform: translateY(5px); box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 1px 0 #92400e, 0 0 0 4px rgba(251,191,36,.35), 0 0 16px rgba(251,191,36,.75); }
 
 		.progress { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--muted); font-size: 12px; }
 		#question-number { padding: 4px 9px; border-radius: 7px; color: #fff; background: rgba(2, 6, 23, .9); font-size: 14px; font-weight: 800; }
@@ -161,7 +167,7 @@
 		.road-view { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 		.road-view::before { content: ''; position: absolute; inset: 0; background: linear-gradient(72deg, transparent 47%, rgba(148, 163, 184, .26) 48%, transparent 49%), linear-gradient(108deg, transparent 47%, rgba(148, 163, 184, .26) 48%, transparent 49%), linear-gradient(to bottom, rgba(14, 116, 144, .08), rgba(15, 23, 42, .72)); }
 		.road-view::after { content: ''; position: absolute; left: 50%; bottom: -8%; width: 5px; height: 58%; background: repeating-linear-gradient(to bottom, rgba(251, 191, 36, .65) 0 18px, transparent 18px 34px); transform: perspective(180px) rotateX(28deg) translateX(-50%); transform-origin: bottom; }
-		.answers { position: absolute; inset: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+		.answers { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 236px; padding: 12px; gap: 10px; }
 		.answer {
 			position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
 			min-width: 0; padding: 14px 8px; border: 2px solid rgba(148, 163, 184, .28); border-radius: 16px;
@@ -213,13 +219,28 @@
 		.spot-feedback { position: fixed; inset: 0; z-index: 25; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow-y: auto; padding: max(12px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom)); color: var(--ink); background: #111827; }
 		.spot-feedback.is-visible { display: flex; animation: result-fade-in .25s ease-out both; }
 		.spot-feedback-title { margin: 0; color: var(--warm); font-size: 11px; font-weight: 900; letter-spacing: .1em; }
+		.spot-feedback-result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 3px 12px; width: min(100%, 640px); }
 		.spot-feedback-count { margin: 0; font-size: clamp(18px, 4vw, 25px); font-weight: 900; text-align: center; }
 		.spot-feedback-points { margin: 0; color: var(--accent); font-size: 13px; font-weight: 800; text-align: center; }
-		.spot-feedback-image { position: relative; width: min(100%, 640px, calc((100svh - 150px) * 1.5)); aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: #261319; }
+		.spot-feedback-visual { position: relative; flex-shrink: 0; width: min(100%, 640px, calc((100svh - 150px) * 1.5)); aspect-ratio: 3 / 2; }
+		.spot-feedback-image { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: #261319; }
 		.spot-feedback-image img { display: block; width: 100%; height: 100%; object-fit: fill; }
-		.feedback-marker { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; border: 3px solid #fb7185; border-radius: 50%; color: #fff; background: rgba(190, 24, 93, .72); font-size: 13px; font-weight: 900; transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(251,113,133,.2), 0 0 20px rgba(251,113,133,.7); }
+		.feedback-marker { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 3px solid #fb7185; border-radius: 50%; color: #fff; background: rgba(190, 24, 93, .72); font: inherit; font-size: 13px; font-weight: 900; transform: translate(-50%, -50%); box-shadow: 0 0 0 4px rgba(251,113,133,.2), 0 0 20px rgba(251,113,133,.7); }
 		.feedback-marker.found { border-color: #5eead4; background: rgba(13,148,136,.82); box-shadow: 0 0 0 4px rgba(94,234,212,.2), 0 0 20px rgba(94,234,212,.65); }
+		button.feedback-marker { cursor: pointer; touch-action: manipulation; }
+		.feedback-marker.is-interactive { width: auto; min-width: 62px; height: 36px; padding: 4px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+		.feedback-marker.is-selected { z-index: 2; outline: 4px solid #fde68a; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(253,230,138,.25), 0 0 28px rgba(253,230,138,.95); transform: translate(-50%,-50%) scale(1.07); }
+		.feedback-marker:focus-visible { outline: 3px solid #fde68a; outline-offset: 3px; }
+		.feedback-marker.is-intro { animation: feedback-button-nudge .7s ease-out .35s 1 both; }
 		.feedback-legend { margin: 0; color: var(--muted); font-size: 10px; }
+		.feedback-legend[hidden], .spot-explanation[hidden] { display: none; }
+		#spot-explanation-hint { width: min(100%, 640px); margin: 3px 0; padding: 8px 12px; border: 2px solid #f59e0b; border-radius: 12px; color: #451a03; background: linear-gradient(100deg, #fef08a, #fde68a); box-shadow: 0 3px 0 rgba(180,83,9,.35); font-size: clamp(14px, 3.8vw, 17px); font-weight: 900; line-height: 1.35; text-align: center; }
+		.spot-explanation { width: min(100%, 640px); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(30,41,59,.92); }
+		.spot-explanation p { margin: 0 0 8px; color: var(--ink); font-size: 14px; line-height: 1.55; }
+		.spot-explanation p:last-child { margin-bottom: 0; }
+		.spot-explanation-action { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--accent); border-radius: 6px; background: rgba(94,234,212,.08); }
+		.spot-explanation-action-label { display: block; margin-bottom: 3px; color: var(--accent); font-size: 12px; font-weight: 900; }
+		.spot-explanation-action p { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.55; }
 		.show-results-button { min-width: 190px; min-height: 40px; padding: 8px 18px; border: 0; border-radius: 10px; color: #042f2e; background: var(--accent); font: inherit; font-size: 14px; font-weight: 900; }
 		.answer-card { flex-shrink: 0; width: min(100%, 640px); padding: 22px 24px; border: 1px solid rgba(94, 234, 212, .5); border-radius: 16px; background: rgba(15, 23, 42, .96); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
 		.answer-card.is-correct { border-color: rgba(94, 234, 212, .8); }
@@ -237,9 +258,13 @@
 		@keyframes result-fade-in { from { opacity: 0; } to { opacity: 1; } }
 		@keyframes answer-celebrate { 0% { opacity: 0; transform: scale(.72); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
 		@keyframes combo-popup-show { 0% { visibility: visible; opacity: 0; transform: scale(.65) rotate(-4deg); } 12%, 78% { visibility: visible; opacity: 1; transform: scale(1) rotate(0); } 100% { visibility: hidden; opacity: 0; transform: scale(1.08); } }
-		@media (prefers-reduced-motion: reduce) { .combo-popup.is-visible { animation: none; visibility: visible; opacity: 1; transform: none; } }
+		@keyframes feedback-button-nudge { 0%, 100% { transform: translate(-50%,-50%) scale(1); } 45% { transform: translate(-50%,-50%) translateY(-5px) scale(1.08); } }
+		@media (prefers-reduced-motion: reduce) {
+			.combo-popup.is-visible { animation: none; visibility: visible; opacity: 1; transform: none; }
+			.feedback-marker.is-intro { animation: none; }
+		}
 		.spot-stage { display: none; width: min(100%, 680px); margin: 0 auto; padding: 12px 10px 8px; border-radius: 12px; background: rgba(15, 23, 42, .76); backdrop-filter: blur(6px); pointer-events: auto; }
-		.spot-stage.is-visible { display: flex; flex-direction: column; gap: 10px; }
+		.spot-stage.is-visible { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 100svh; margin: 0; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right)); gap: 0; border-radius: 0; background: transparent; backdrop-filter: none; pointer-events: none; }
 		#final-result { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; overflow: hidden; padding: max(18px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom)); color: var(--ink); background: #111827; }
 		#final-result.is-visible { display: flex; animation: result-fade-in .3s ease-out both; }
 		.final-result-content { display: grid; flex-shrink: 0; justify-items: center; gap: 10px; width: min(100%, 640px); }
@@ -279,16 +304,24 @@
 		.diff-skull::before { content: ''; position: absolute; left: 18%; top: 35%; width: 64%; height: 32%; background: radial-gradient(circle at 25% 45%, #241b20 0 20%, transparent 24%), radial-gradient(circle at 75% 45%, #241b20 0 20%, transparent 24%); }
 		.diff-skull::after { content: ''; position: absolute; left: 35%; bottom: -10%; width: 30%; height: 25%; background: repeating-linear-gradient(90deg, #eee5cd 0 2px, #716257 2px 3px); }
 		.spot-marker { position: absolute; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid #5eead4; border-radius: 50%; color: white; background: rgba(20, 184, 166, .58); font-size: 13px; font-weight: 900; line-height: 28px; text-align: center; box-shadow: 0 0 0 3px rgba(20,184,166,.25); pointer-events: none; }
-		.spot-controls { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(2, 6, 23, .76); backdrop-filter: blur(4px); }
-		.spot-count { flex: 1; color: var(--muted); font-size: 11px; }
-		.spot-clear, .spot-confirm { min-height: 38px; padding: 8px 16px; border: 0; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 800; }
-		.spot-clear { color: var(--ink); background: rgba(71, 85, 105, .9); }
-		.spot-decision-row { position: relative; display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 54px; padding-top: 4px; }
-		.spot-confirm { min-width: 150px; min-height: 42px; color: #042f2e; background: var(--accent); font-size: 15px; }
-		.spot-confirm:disabled { opacity: .45; }
-		main.phase-spot { justify-content: flex-end; pointer-events: none; }
+		.spot-controls { position: relative; display: flex; align-self: flex-start; align-items: center; width: min(100%, 560px); min-width: 0; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(2, 6, 23, .76); backdrop-filter: blur(4px); pointer-events: auto; }
+		.spot-count { min-width: 0; flex: 1; color: var(--ink); font-size: 14px; line-height: 1.3; }
+		.spot-clear, .spot-confirm { display: inline-flex; align-items: center; justify-content: center; height: 54px; min-height: 54px; padding: 10px 24px; border: 0; border-radius: 9px; font: inherit; font-size: 17px; font-weight: 900; }
+		.spot-clear { margin: 6px 0 10px; color: var(--ink); background: linear-gradient(180deg, #64748b, #334155); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 6px 0 #1e293b, 0 10px 14px rgba(0,0,0,.32); }
+		.spot-decision-row { position: relative; display: flex; align-self: center; justify-content: center; align-items: center; gap: 24px; min-height: 0; padding: 0; pointer-events: auto; }
+		.spot-confirm { min-width: 168px; min-height: 54px; margin: 6px 0 10px; padding: 10px 24px; font-size: 17px; }
+		main.phase-spot { justify-content: flex-start; pointer-events: none; }
 		main.phase-spot .progress, main.phase-spot .rank-panel, main.phase-spot .question-card, main.phase-spot #status, main.phase-spot #touch-surface, main.phase-spot .answer-controls { display: none; }
 		.spot-question-number { color: var(--warm); font-size: clamp(16px, 3.5vw, 24px); font-weight: 900; margin-right: 1em; }
+		@media (max-width: 380px) {
+			.spot-stage { gap: 4px; padding: 6px; }
+			.spot-controls { gap: 4px; padding: 5px 6px; }
+			.spot-question-number { margin-right: 0; font-size: 13px; }
+			.spot-count { font-size: 12px; }
+			.spot-decision-row { gap: 24px; }
+			.spot-clear { height: 46px; min-height: 46px; margin: 4px 0 8px; padding: 8px; font-size: 16px; }
+			.spot-confirm { min-width: 148px; height: 46px; min-height: 46px; margin: 4px 0 8px; padding: 8px 20px; font-size: 16px; }
+		}
 		body.show-final-results main { display: none; }
 		#final-result .restart-button { display: block; width: min(100%, 320px); min-height: 42px; margin-top: 4px; }
 		@keyframes appear { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
@@ -311,15 +344,15 @@
 			.status strong { font-size: 13px; }
 			.turn-label { font-size: 14px; }
 			#touch-surface { min-height: 112px; margin: 4px 0 2px; border-radius: 16px; }
-			.answers { inset: 8px; gap: 10px; }
+			.answers { min-height: 110px; padding: 8px; gap: 10px; }
 			.answer { padding: 9px 10px; border-radius: 12px; }
 			.answer-label { margin-bottom: 2px; font-size: 10px; }
 			.answer-text { font-size: 15px; }
 			.pin-instructions { font-size: 11px; }
-			.pin-tray { gap: 8px; }
+			.pin-tray { gap: 8px; min-height: 62px; }
 			.player-pin { width: 62px; min-width: 62px; max-width: 62px; height: 62px; min-height: 62px; padding: 6px; font-size: 10px; }
-			.placed-pins { margin-top: 3px; }
-			.placed-pin { width: 36px; min-width: 36px; max-width: 36px; height: 36px; min-height: 36px; padding: 3px; font-size: 7px; }
+			.placed-pins { min-height: 36px; margin-top: 3px; }
+			.player-pin.placed-pin { width: 36px; min-width: 36px; max-width: 36px; height: 36px; min-height: 36px; padding: 3px; font-size: 7px; }
 			.answer-controls { justify-content: center; min-height: 44px; }
 			.decision-button { min-height: 44px; min-width: 148px; margin: 4px 0 8px; padding: 8px 20px; font-size: 15px; }
 			.touch-point { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
@@ -335,18 +368,21 @@
 			.spot-feedback-title { font-size: 8px; }
 			.spot-feedback-count { font-size: 17px; }
 			.spot-feedback-points { font-size: 10px; }
-			.spot-feedback-image { width: min(100%, 500px, calc((100svh - 112px) * 1.5)); }
+			.spot-feedback-visual { width: min(100%, 500px, calc((100svh - 112px) * 1.5)); }
 			.feedback-marker { width: 27px; height: 27px; font-size: 10px; }
+			.feedback-marker.is-interactive { width: auto; min-width: 56px; height: 32px; padding: 3px 6px; font-size: 10px; }
 			.feedback-legend { font-size: 8px; }
+			.spot-explanation { padding: 8px 10px; }
+			.spot-explanation p { margin-bottom: 5px; font-size: 12px; line-height: 1.4; }
 			.show-results-button { min-height: 32px; min-width: 160px; padding: 5px 12px; font-size: 11px; }
 
 			.spot-image { max-height: 100%; }
 			.spot-marker { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 11px; line-height: 22px; }
 			.spot-controls { padding-top: 3px; }
-			.spot-clear { min-height: 36px; padding: 5px 12px; font-size: 12px; }
-			.spot-decision-row { min-height: 42px; gap: 8px; padding-top: 2px; }
-			.spot-confirm { min-width: 142px; min-height: 36px; padding: 5px 14px; font-size: 13px; }
-			.spot-count { font-size: 9px; }
+			.spot-clear { height: 44px; min-height: 44px; margin: 4px 0 8px; padding: 8px 12px; font-size: 15px; }
+			.spot-decision-row { min-height: 0; gap: 24px; padding-top: 0; }
+			.spot-confirm { min-width: 148px; height: 44px; min-height: 44px; margin: 4px 0 8px; padding: 8px 20px; font-size: 15px; }
+			.spot-count { font-size: 12px; }
 			#final-result { gap: 5px; padding: 8px 20px; }
 			.final-result-content { gap: 5px; }
 			.final-heading { font-size: 8px; }
@@ -390,9 +426,10 @@
 			.turn-label { font-size: 12px; }
 			.turn-label { grid-column: 1; grid-row: 1; }
 			.pin-instructions { grid-column: 3; grid-row: 1; text-align: center; }
-			.pin-tray { grid-column: 2; grid-row: 1; margin: 0; }
+			.pin-tray { grid-column: 2; grid-row: 1; min-height: 50px; margin: 0; }
 			.player-pin { width: 50px; min-width: 50px; max-width: 50px; height: 50px; min-height: 50px; padding: 4px; font-size: 8px; }
-			.placed-pin { width: 32px; min-width: 32px; max-width: 32px; height: 32px; min-height: 32px; padding: 2px; font-size: 6px; }
+			.placed-pins { min-height: 32px; }
+			.player-pin.placed-pin { width: 32px; min-width: 32px; max-width: 32px; height: 32px; min-height: 32px; padding: 2px; font-size: 6px; }
 			#touch-surface { min-height: 82px; margin: 3px 0 2px; }
 			.answers { position: relative; inset: auto; min-height: 80px; padding: 6px; gap: 8px; }
 			.answer { padding: 4px 6px; }
@@ -402,16 +439,19 @@
 			main.phase-spot .question-card { padding: 4px 9px; }
 			main.phase-spot .question { font-size: 13px; }
 			.spot-controls { padding-top: 2px; }
-			.spot-decision-row { min-height: 35px; padding-top: 1px; }
-			.spot-clear { min-height: 29px; padding: 4px 10px; font-size: 10px; }
-			.spot-confirm { min-height: 30px; min-width: 120px; padding: 4px 12px; font-size: 11px; }
+			.spot-decision-row { min-height: 0; gap: 24px; padding-top: 0; }
+			.spot-clear { height: 36px; min-height: 36px; margin: 2px 0 6px; padding: 5px 14px; font-size: 12px; }
+			.spot-confirm { height: 36px; min-height: 36px; min-width: 130px; margin: 2px 0 6px; padding: 5px 14px; font-size: 12px; }
 			.spot-feedback { gap: 3px; padding: 4px 14px; }
 			.spot-feedback-title { font-size: 7px; }
 			.spot-feedback-count { font-size: 15px; }
 			.spot-feedback-points { font-size: 9px; }
-			.spot-feedback-image { width: min(100%, 440px, calc((100svh - 92px) * 1.5)); }
+			.spot-feedback-visual { width: min(100%, 440px, calc((100svh - 92px) * 1.5)); }
 			.feedback-marker { width: 24px; height: 24px; font-size: 9px; }
+			.feedback-marker.is-interactive { width: auto; min-width: 50px; height: 28px; padding: 2px 5px; font-size: 9px; }
 			.feedback-legend { font-size: 7px; }
+			.spot-explanation { padding: 6px 8px; }
+			.spot-explanation p { margin-bottom: 4px; font-size: 10px; line-height: 1.3; }
 			.show-results-button { min-height: 27px; min-width: 140px; padding: 4px 10px; font-size: 10px; }
 			#final-result { gap: 3px; padding: 3px 14px; }
 			.final-result-content { gap: 3px; }
@@ -432,6 +472,38 @@
 			.accuracy-track { height: 6px; }
 			.accuracy-person, .accuracy-value { font-size: 8px; }
 			#final-result .restart-button { min-height: 27px; margin-top: 0; padding: 3px 10px; font-size: 9px; }
+		}
+		.spot-feedback-image { flex-shrink: 0; }
+		#spot-explanation { position: fixed; z-index: 29; bottom: calc(58px + env(safe-area-inset-bottom)); left: var(--spot-explanation-center, 50%); width: var(--spot-explanation-width, min(calc(100vw - 36px), 640px, calc((100svh - 150px) * 1.5))); max-height: min(36svh, 280px); margin: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transform: translateX(-50%); background: rgba(15,23,42,.97); box-shadow: 0 12px 32px rgba(0,0,0,.7); }
+		@media (orientation: landscape) and (max-height: 500px) {
+			#spot-explanation { width: var(--spot-explanation-width, min(calc(100vw - 32px), 500px, calc((100svh - 112px) * 1.5))); }
+		}
+		@media (orientation: landscape) and (max-height: 340px) {
+			#spot-explanation { width: var(--spot-explanation-width, min(calc(100vw - 28px), 440px, calc((100svh - 92px) * 1.5))); }
+		}
+		.feedback-marker { z-index: 30; }
+		.feedback-marker.is-selected { z-index: 31; }
+		.show-results-button { position: fixed; z-index: 32; bottom: calc(8px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+		#spot-feedback.is-question-three { justify-content: flex-start; scrollbar-gutter: stable; }
+		#spot-feedback.is-question-three .spot-feedback-visual { display: flex; flex-direction: column; gap: 6px; aspect-ratio: auto; }
+		#spot-feedback.is-question-three .spot-feedback-image { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: auto; }
+		#spot-feedback.is-question-three .spot-feedback-image img { position: static; top: auto; left: auto; height: auto; }
+		#spot-feedback.is-explanation-visible:not(.is-question-three) .spot-feedback-visual { width: var(--spot-feedback-visual-width); }
+		#spot-feedback.is-question-three.is-explanation-visible .spot-feedback-image { align-self: center; width: min(90%, 560px); }
+		#spot-feedback.is-question-three #spot-explanation { position: static; z-index: auto; width: min(100%, 640px); max-width: 640px; max-height: none; margin: 0; overflow: visible; transform: none; box-shadow: none; }
+		#spot-feedback.is-question-three #show-results-button { position: static; z-index: auto; bottom: auto; left: auto; transform: none; }
+		@media (orientation: landscape) and (max-height: 430px) {
+			#spot-feedback.is-question-three.is-explanation-visible { gap: 1px; padding-top: 2px; padding-bottom: 2px; }
+			#spot-feedback.is-question-three .spot-feedback-visual { gap: 3px; }
+			#spot-feedback.is-question-three.is-explanation-visible .spot-feedback-image { width: min(82%, 320px); }
+			#spot-feedback.is-question-three #spot-explanation-hint { margin: 0; padding: 2px 6px; font-size: 10px; line-height: 1.1; }
+			#spot-feedback.is-question-three #spot-explanation { padding: 4px 6px; }
+			#spot-feedback.is-question-three #spot-explanation p { margin-bottom: 2px; font-size: 10px; line-height: 1.2; }
+			#spot-feedback.is-question-three .spot-explanation-action { margin-top: 3px; padding: 3px 5px; }
+			#spot-feedback.is-question-three .spot-explanation-action-label { margin-bottom: 1px; font-size: 10px; }
+			#spot-feedback.is-question-three .spot-explanation-action p { font-size: 10px; line-height: 1.2; }
+			#spot-feedback.is-question-three.is-explanation-visible .feedback-legend:not(#spot-explanation-hint) { display: none; }
+			#spot-feedback.is-question-three.is-explanation-visible .feedback-marker.is-interactive { width: 48px; min-width: 48px; height: 32px; padding: 2px; font-size: 7px; }
 		}
 	</style>
 </head>
@@ -468,15 +540,15 @@
 		<div id="touch-surface" aria-label="回答エリア">
 			<div class="road-view" aria-hidden="true"></div>
 			<div class="answers">
-				<button class="answer" data-choice="left" type="button"><span class="answer-label">A</span><span id="answer-left" class="answer-text"></span><span class="placed-pins" data-placement="left"></span></button>
-				<button class="answer" data-choice="right" type="button"><span class="answer-label">B</span><span id="answer-right" class="answer-text"></span><span class="placed-pins" data-placement="right"></span></button>
+				<div class="answer" data-choice="left"><span class="answer-label">A</span><span id="answer-left" class="answer-text"></span><span class="placed-pins" data-placement="left"></span></div>
+				<div class="answer" data-choice="right"><span class="answer-label">B</span><span id="answer-right" class="answer-text"></span><span class="placed-pins" data-placement="right"></span></div>
 			</div>
 		</div>
 		<div class="answer-controls"><button id="answer-submit" class="decision-button" type="button" disabled><ruby>決定<rt>けってい</rt></ruby></button></div>
 
 		<section id="spot-stage" class="spot-stage" aria-label="最終ステージの問題">
 			<div class="spot-controls"><span id="spot-question-number" class="spot-question-number"></span><span id="spot-count" class="spot-count"></span></div>
-			<div class="spot-decision-row"><button id="spot-clear" class="spot-clear" type="button">クリア</button><button id="spot-confirm" class="spot-confirm" type="button" disabled>決定</button></div>
+			<div class="spot-decision-row"><button id="spot-clear" class="spot-clear" type="button">クリア</button><button id="spot-confirm" class="spot-confirm decision-button" type="button" disabled><ruby>決定<rt>けってい</rt></ruby></button></div>
 		</section>
 	</main>
 	<section id="final-result" aria-labelledby="final-result-title" aria-modal="true" role="dialog">
@@ -517,10 +589,16 @@
 	</section>
 	<section id="spot-feedback" class="spot-feedback" aria-labelledby="spot-feedback-count" aria-modal="true" role="dialog">
 		<p class="spot-feedback-title">FINAL STAGE / ANSWER CHECK</p>
-		<h2 id="spot-feedback-count" class="spot-feedback-count"></h2>
-		<p id="spot-feedback-points" class="spot-feedback-points"></p>
-		<div class="spot-feedback-image"><img id="spot-feedback-image" src="images/02-01.jpg" alt="問題箇所と正解位置の風景"><div id="feedback-markers"></div></div>
-		<p class="feedback-legend">緑: 発見　赤: 見逃し</p>
+		<div class="spot-feedback-result">
+			<h2 id="spot-feedback-count" class="spot-feedback-count"></h2>
+			<p id="spot-feedback-points" class="spot-feedback-points"></p>
+		</div>
+		<p id="spot-explanation-hint" class="feedback-legend" hidden><ruby>画像<rt>がぞう</rt></ruby>の「🔍 なぜ？」をタップ！<ruby>理由<rt>りゆう</rt></ruby>がわかるよ。</p>
+		<div class="spot-feedback-visual">
+			<div class="spot-feedback-image"><img id="spot-feedback-image" src="images/02-01.jpg" alt="問題箇所と正解位置の風景"><div id="feedback-markers"></div></div>
+			<div id="spot-explanation" class="spot-explanation" hidden><div id="spot-explanation-content" aria-live="polite"></div></div>
+		</div>
+		<p class="feedback-legend"><ruby>緑<rt>みどり</rt></ruby>: <ruby>発見<rt>はっけん</rt></ruby>　<ruby>赤<rt>あか</rt></ruby>: <ruby>見逃<rt>みのが</rt></ruby>し</p>
 		<button id="show-results-button" class="show-results-button" type="button">次の問題へ</button>
 	</section>
 	<section id="answer-screen" class="answer-screen" aria-labelledby="answer-outcome" aria-modal="true" role="dialog">
@@ -604,6 +682,7 @@
 		const comboPopup = document.querySelector('#combo-popup');
 		const comboPopupTitle = document.querySelector('#combo-popup-title');
 		const comboPopupCount = document.querySelector('#combo-popup-count');
+		const spotBackground = document.querySelector('#spot-background');
 		const spotBackgroundImage = document.querySelector('#spot-background-image');
 		const spotQuestionImage = document.querySelector('#spot-question-image');
 		const spotFeedbackImage = document.querySelector('#spot-feedback-image');
@@ -611,17 +690,22 @@
 		const spotCount = document.querySelector('#spot-count');
 		const spotConfirm = document.querySelector('#spot-confirm');
 		const spotFeedback = document.querySelector('#spot-feedback');
+		const spotExplanation = document.querySelector('#spot-explanation');
+		const spotExplanationContent = document.querySelector('#spot-explanation-content');
+		const spotExplanationHint = document.querySelector('#spot-explanation-hint');
 		const feedbackMarkers = document.querySelector('#feedback-markers');
 		const showResultsButton = document.querySelector('#show-results-button');
 		const spotQuestions = [
-			{ image: 'images/02-01.jpg', targets: [{ x: 78, y: 31 }, { x: 28, y: 36 }] },
-			{ image: 'images/02-02.jpg', targets: [{ x: 39, y: 41 }] },
-			{ image: 'images/02-03.jpg', targets: [{ x: 19, y: 43 }, { x: 48, y: 52 }, { x: 86, y: 29 }] }
+			{ image: 'images/02-01.jpg', targets: [{ x: 27.2, y: 34.2, radiusX: 7.5, radiusY: 17 }, { x: 78, y: 37.8, radiusX: 9.2, radiusY: 19.8 }], explanation: ['{道路|どうろ}の{右側|みぎがわ}を{車|くるま}と{反対|はんたい}の{向|む}きに{走|はし}るのは{危険|きけん}です。自転車は{車|くるま}と{同|おな}じ{向|む}きに、{道路|どうろ}の{左側|ひだりがわ}を{通行|つうこう}しましょう。', '{走行中|そうこうちゅう}にスマートフォンを{見|み}ると、{前方|ぜんぽう}への{注意|ちゅうい}がそれて{危険|きけん}です。自転車に{乗|の}っている{間|あいだ}はスマートフォンを{見|み}ず、{前|まえ}をよく{確認|かくにん}しましょう。'] },
+			{ image: 'images/02-02.jpg', targets: [{ x: 39.6, y: 40.6, radiusX: 11.5, radiusY: 15.5 }, { x: 87.8, y: 37.7, radiusX: 5, radiusY: 9.2 }], explanation: ['{進行方向|しんこうほうこう}の{信号|しんごう}が{赤|あか}のときは、{停止線|ていしせん}の{手前|てまえ}で{必|かなら}ず{止|と}まりましょう。{青信号|あおしんごう}になってから、{周|まわ}りの{安全|あんぜん}を{確|たし}かめて{進|すす}みます。', '自転車は{原則|げんそく}として{車道|しゃどう}の{左側|ひだりがわ}を{通行|つうこう}します。{歩道|ほどう}を{通行|つうこう}できる{場合|ばあい}でも、{歩行者|ほこうしゃ}を{優先|ゆうせん}し、{車道寄|しゃどうよ}りをゆっくり{走|はし}りましょう。'] },
+			{ image: 'images/02-03.jpg', targets: [{ x: 10.4, y: 47.8, radiusX: 3.8, radiusY: 6.5 }, { x: 50, y: 81, radiusX: 5.2, radiusY: 12.8 }, { x: 68.5, y: 81, radiusX: 5.8, radiusY: 13.8 }], explanation: ['自転車は{原則|げんそく}として{車道|しゃどう}の{左側|ひだりがわ}を{通行|つうこう}します。{歩道|ほどう}を{通行|つうこう}できる{場合|ばあい}でも、{歩行者|ほこうしゃ}を{優先|ゆうせん}し、{車道寄|しゃどうよ}りをゆっくり{走|はし}りましょう。', '{買|か}い{物袋|ものぶくろ}をハンドルに{掛|か}けると、{操作|そうさ}がしにくくなり、バランスを{崩|くず}すおそれがあります。{荷物|にもつ}はかごに{入|い}れるなど、ハンドルに{掛|か}けずに{運|はこ}びましょう。', '自転車は{原則|げんそく}として{車道|しゃどう}の{左側|ひだりがわ}を{通行|つうこう}します。{歩道|ほどう}を{通行|つうこう}できる{場合|ばあい}でも、{歩行者|ほこうしゃ}を{優先|ゆうせん}し、{車道寄|しゃどうよ}りをゆっくり{走|はし}りましょう。'] }
 		];
+		let hasShownExplanationButtonIntro = false;
 		const spotMaxScore = spotQuestions.reduce((total, question) => total + question.targets.length, 0);
-		const spotPrompt = '危険なところをタップしてしるしをつけよう';
+		const spotPrompt = '{危険|きけん}なところをタップしてしるしをつけよう';
 		const answerButtons = [...document.querySelectorAll('.answer')];
 		const pinButtons = [...document.querySelectorAll('.player-pin')];
+		const pinTray = document.querySelector('.pin-tray');
 		const defaultPlayerNames = { parent: '親', child: '子' };
 		const playerNames = { ...defaultPlayerNames };
 		try {
@@ -671,8 +755,35 @@
 			content.style.transform = `scale(${scale})`;
 		}
 
+		function fitSpotStageLayout() {
+			if (!main.classList.contains('phase-spot')) return;
+			const controls = spotStage.querySelector('.spot-controls').getBoundingClientRect();
+			const actions = spotStage.querySelector('.spot-decision-row').getBoundingClientRect();
+			const gap = 8;
+			spotBackground.style.setProperty('--spot-image-top', `${Math.ceil(controls.bottom + gap)}px`);
+			spotBackground.style.setProperty('--spot-image-bottom', `${Math.ceil(window.innerHeight - actions.top + gap)}px`);
+		}
+
+		function fitSpotFeedbackExplanation() {
+			if (!spotFeedback.classList.contains('is-visible') || spotFeedback.classList.contains('is-question-three')) return;
+			const visualElement = spotFeedback.querySelector('.spot-feedback-visual');
+			const explanationVisible = spotFeedback.classList.contains('is-explanation-visible');
+			if (explanationVisible) spotFeedback.classList.remove('is-explanation-visible');
+			else spotFeedback.style.removeProperty('--spot-feedback-visual-width');
+			const naturalWidth = visualElement.getBoundingClientRect().width;
+			if (explanationVisible) {
+				spotFeedback.style.setProperty('--spot-feedback-visual-width', `${naturalWidth * .9}px`);
+				spotFeedback.classList.add('is-explanation-visible');
+			}
+			const visual = visualElement.getBoundingClientRect();
+			spotFeedback.style.setProperty('--spot-explanation-center', `${visual.left + visual.width / 2}px`);
+			spotFeedback.style.setProperty('--spot-explanation-width', `${visual.width}px`);
+		}
+
 		function fitVisibleScreens() {
 			fitQuizScreen();
+			fitSpotStageLayout();
+			fitSpotFeedbackExplanation();
 			fitOverlayContent(answerScreen, answerCard);
 			fitOverlayContent(spotIntro, spotIntro.querySelector('.answer-card'));
 			const finalResult = document.querySelector('#final-result');
@@ -749,7 +860,6 @@
 			judged = false;
 			answerButtons.forEach((button) => {
 				button.classList.remove('selected', 'correct', 'wrong');
-				button.querySelector('.placed-pins').replaceChildren();
 			});
 			pinButtons.forEach((button) => {
 				button.classList.remove('is-dragging');
@@ -761,33 +871,30 @@
 
 		function render() {
 			answerButtons.forEach((button) => {
-				const placement = button.querySelector('.placed-pins');
-				placement.replaceChildren();
 				const selected = playerChoices[turn] === button.dataset.choice;
 				button.classList.toggle('selected', selected);
-				if (selected) {
-					const marker = document.createElement('span');
-					marker.className = `placed-pin${turn === 'child' ? ' child' : ''}`;
-					renderFurigana(marker, `{{${turn}}}`);
-					placement.append(marker);
-				}
 			});
 			const placedCount = Object.values(playerChoices).filter(Boolean).length;
 			status.dataset.turn = turn;
 			renderFurigana(turnLabel, `{{${turn}}}のターン`);
 			pinButtons.forEach((pin) => {
-				pin.hidden = pin.dataset.player !== turn;
+				const active = pin.dataset.player === turn;
+				const choice = active && playerChoices[turn];
+				pin.hidden = !active;
+				pin.classList.toggle('placed-pin', Boolean(choice));
+				const destination = choice ? document.querySelector(`.placed-pins[data-placement="${choice}"]`) : pinTray;
+				if (pin.parentElement !== destination) destination.append(pin);
 			});
 			answerSubmit.disabled = !playerChoices[turn] || judged;
 			status.className = `status${placedCount === 1 ? ' is-ready' : ''}${placedCount === 2 ? ' is-two' : ''}`;
 			if (turn === 'child') {
-				renderFurigana(pinInstructions, playerChoices.child ? '{{child}}の{回答|かいとう}を{確認|かくにん}して「{決定|けってい}」を{押|お}してください' : '{{child}}の{番|ばん}です。{{child}}のコインをAかBへ{移動|いどう}してください。');
+				renderFurigana(pinInstructions, playerChoices.child ? 'コインを{移動|いどう}して{回答|かいとう}を{変|か}えられます。「{決定|けってい}」で{確定|かくてい}' : '{{child}}の{番|ばん}です。{{child}}のコインをAかBへ{移動|いどう}してください。');
 				statusText.textContent = playerChoices.child ? `${playerNames.child}の回答を確認してください` : `${playerNames.child}の回答を待っています`;
 			} else if (!playerChoices.parent) {
 				renderFurigana(pinInstructions, '{{parent}}の{番|ばん}です。{{parent}}のコインをAかBへ{移動|いどう}');
 				statusText.textContent = `${playerNames.parent}の回答を待っています`;
 			} else {
-				renderFurigana(pinInstructions, '{回答|かいとう}を{確認|かくにん}して「{決定|けってい}」を{押|お}してください');
+				renderFurigana(pinInstructions, 'コインを{移動|いどう}して{回答|かいとう}を{変|か}えられます。「{決定|けってい}」で{確定|かくてい}');
 				statusText.textContent = '2人の回答がそろいました';
 			}
 			updatePinGuidance();
@@ -816,7 +923,7 @@
 		}
 
 		function startPinDrag(event) {
-			if (judged) return;
+			if (judged || draggedPin || event.currentTarget.dataset.player !== turn) return;
 			event.preventDefault();
 			draggedPin = event.currentTarget;
 			pinPlaceholder = document.createElement('span');
@@ -825,6 +932,7 @@
 			pinPlaceholder.style.flexShrink = '0';
 			pinPlaceholder.setAttribute('aria-hidden', 'true');
 			draggedPin.parentElement.insertBefore(pinPlaceholder, draggedPin);
+			main.appendChild(draggedPin);
 			draggedPin.classList.add('is-dragging');
 			positionDraggedPin(event);
 			pinGuidance.classList.remove('is-visible');
@@ -847,7 +955,7 @@
 		function endPinDrag(event) {
 			if (draggedPin !== event.currentTarget) return;
 			const destination = document.elementFromPoint(event.clientX, event.clientY)?.closest('.answer');
-			if (destination && !judged) {
+			if (event.type !== 'pointercancel' && destination && !judged) {
 				playerChoices[draggedPin.dataset.player] = destination.dataset.choice;
 			}
 			draggedPin.classList.remove('is-dragging');
@@ -991,10 +1099,11 @@
 			renderSpotMarkers();
 			spotQuestionImage.src = question.image;
 			spotFeedbackImage.src = question.image;
-			document.querySelector('#spot-question-number').textContent = `第${spotQuestionIndex + 1}問`;
-			spotCount.textContent = spotPrompt;
+			renderFurigana(document.querySelector('#spot-question-number'), `{第|だい}${spotQuestionIndex + 1}{問|もん}`);
+			renderFurigana(spotCount, spotPrompt);
 			spotConfirm.disabled = true;
-			showResultsButton.textContent = spotQuestionIndex === spotQuestions.length - 1 ? '結果発表へ' : '次の問題へ';
+			renderFurigana(showResultsButton, spotQuestionIndex === spotQuestions.length - 1 ? '{結果発表|けっかはっぴょう}へ' : '{次|つぎ}の{問題|もんだい}へ');
+			fitSpotStageLayout();
 		}
 
 		function addSpotMarker(event) {
@@ -1005,28 +1114,93 @@
 			if (x < 0 || x > 100 || y < 0 || y > 100) return;
 			spotMarks.push({ x, y });
 			renderSpotMarkers();
-			spotCount.textContent = `印をつけた数: ${spotMarks.length} / ${spotQuestions[spotQuestionIndex].targets.length}`;
+			renderFurigana(spotCount, `{印|しるし}をつけた{数|かず}: ${spotMarks.length} / ${spotQuestions[spotQuestionIndex].targets.length}`);
 			spotConfirm.disabled = false;
+			fitSpotStageLayout();
 		}
 
 		function finalizeSpotQuestion() {
 			if (spotMarks.length === 0 || spotFeedback.classList.contains('is-visible')) return;
 			const question = spotQuestions[spotQuestionIndex];
-			const isFound = (target) => spotMarks.some((mark) => Math.abs(mark.x - target.x) < 10 && Math.abs(mark.y - target.y) < 10);
+			const explanations = question.explanation || [];
+			spotFeedback.classList.toggle('is-question-three', spotQuestionIndex === 2);
+			spotFeedback.classList.remove('is-explanation-visible');
+			spotFeedback.style.removeProperty('--spot-feedback-visual-width');
+			const animateExplanationButtons = !hasShownExplanationButtonIntro;
+			spotExplanation.hidden = true;
+			spotExplanationContent.replaceChildren();
+			spotExplanationHint.hidden = explanations.length === 0;
+			const isFound = (target) => spotMarks.some((mark) => {
+				const deltaX = Math.abs(mark.x - target.x);
+				const deltaY = Math.abs(mark.y - target.y);
+				if (target.radiusX && target.radiusY) return (deltaX / target.radiusX) ** 2 + (deltaY / target.radiusY) ** 2 <= 1;
+				return deltaX < 10 && deltaY < 10;
+			});
 			const foundCount = question.targets.filter(isFound).length;
 			spotScore += foundCount;
-			document.querySelector('#spot-feedback-count').textContent = foundCount ? '正解！' : '見逃した場所があります';
-			document.querySelector('#spot-feedback-points').textContent = `第${spotQuestionIndex + 1}問: +${foundCount}点`;
+			renderFurigana(document.querySelector('#spot-feedback-count'), foundCount ? '{正解|せいかい}！' : '{見逃|みのが}した{場所|ばしょ}があります');
+			renderFurigana(document.querySelector('#spot-feedback-points'), `{第|だい}${spotQuestionIndex + 1}{問|もん}: +${foundCount}{点|てん}`);
 			feedbackMarkers.replaceChildren();
-			question.targets.forEach((target) => {
-				const marker = document.createElement('span');
-				marker.className = `feedback-marker${isFound(target) ? ' found' : ''}`;
+			question.targets.forEach((target, index) => {
+				const marker = document.createElement(explanations[index] ? 'button' : 'span');
+				const foundClass = isFound(target) ? ' found' : '';
+				marker.className = `feedback-marker${foundClass}${explanations[index] ? ' is-interactive' : ''}`;
 				marker.style.left = `${target.x}%`;
 				marker.style.top = `${target.y}%`;
-				marker.textContent = '●';
+				marker.textContent = explanations[index] ? '🔍 なぜ？' : '●';
+				if (explanations[index]) {
+					marker.type = 'button';
+					marker.setAttribute('aria-label', `${index + 1}か所目の「なぜ？」を表示`);
+					marker.setAttribute('aria-controls', 'spot-explanation');
+					marker.setAttribute('aria-pressed', 'false');
+					if (animateExplanationButtons) {
+						marker.classList.add('is-intro');
+						marker.addEventListener('animationend', (event) => {
+							if (event.animationName === 'feedback-button-nudge') marker.classList.remove('is-intro');
+						}, { once: true });
+					}
+					marker.addEventListener('click', () => {
+						feedbackMarkers.querySelectorAll('.feedback-marker[aria-pressed="true"]').forEach((selectedMarker) => {
+							selectedMarker.classList.remove('is-selected');
+							selectedMarker.setAttribute('aria-pressed', 'false');
+						});
+						marker.classList.remove('is-intro');
+						marker.classList.add('is-selected');
+						marker.setAttribute('aria-pressed', 'true');
+						spotFeedback.classList.add('is-explanation-visible');
+						spotExplanation.hidden = false;
+						spotExplanationContent.replaceChildren();
+						const explanationText = explanations[index];
+						const actionBoundary = explanationText.lastIndexOf('。', explanationText.length - 2);
+						const explanationLead = actionBoundary === -1 ? '' : explanationText.slice(0, actionBoundary + 1);
+						const actionText = actionBoundary === -1 ? explanationText : explanationText.slice(actionBoundary + 1);
+						if (explanationLead) {
+							const paragraph = document.createElement('p');
+							renderFurigana(paragraph, explanationLead);
+							spotExplanationContent.appendChild(paragraph);
+						}
+						const action = document.createElement('div');
+						action.className = 'spot-explanation-action';
+						const actionLabel = document.createElement('strong');
+						actionLabel.className = 'spot-explanation-action-label';
+						actionLabel.textContent = 'こうしよう！';
+						action.appendChild(actionLabel);
+						const actionParagraph = document.createElement('p');
+						renderFurigana(actionParagraph, actionText);
+						action.appendChild(actionParagraph);
+						spotExplanationContent.appendChild(action);
+						fitSpotFeedbackExplanation();
+						if (spotQuestionIndex === 2) {
+							showResultsButton.scrollIntoView({ block: 'end' });
+							spotFeedback.scrollTop = Math.min(spotFeedback.scrollHeight - spotFeedback.clientHeight, spotFeedback.scrollTop + 2);
+						}
+					});
+				}
 				feedbackMarkers.appendChild(marker);
 			});
+			if (explanations.length > 0) hasShownExplanationButtonIntro = true;
 			spotFeedback.classList.add('is-visible');
+			fitSpotFeedbackExplanation();
 		}
 
 		function continueAfterSpot() {
@@ -1091,15 +1265,16 @@
 		document.querySelector('#spot-clear').addEventListener('click', () => {
 			spotMarks = [];
 			renderSpotMarkers();
-			spotCount.textContent = spotPrompt;
+			renderFurigana(spotCount, spotPrompt);
 			spotConfirm.disabled = true;
+			fitSpotStageLayout();
 		});
 		showResultsButton.addEventListener('click', continueAfterSpot);
 		answerSubmit.addEventListener('click', submitAnswers);
 		continueButton.addEventListener('click', continueAfterAnswer);
 		startSpotButton.addEventListener('click', startSpotStage);
 		restartButton.addEventListener('click', () => {
-			window.location.href = 'https://forms.cloud.microsoft/r/PjYv8RwcjT';
+			window.location.href = 'https://forms.gle/GgPs8NXSkVSvtv7N6';
 		});
 		const launchParams = new URLSearchParams(window.location.search);
 		if (launchParams.get('dev') === '1' && launchParams.get('stage') !== 'spot' && launchParams.has('q')) {

@@ -12,9 +12,9 @@
     body { min-height: 100svh; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background: #261319 url("images/01.jpg") center / cover no-repeat; -webkit-user-select: none; user-select: none; }
     body::before { content: ''; position: fixed; inset: 0; background: rgba(9, 25, 24, .42); pointer-events: none; }
     .start-screen { display: flex; flex-direction: column; justify-content: center; width: min(100%, 760px); min-height: 100svh; margin: auto; padding: max(24px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); position: fixed; top: 0; left: 50%; z-index: 1; transform: translateX(-50%) scale(var(--start-scale, 1)); transform-origin: top center; }
-    .start-eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    .start-eyebrow { width: max-content; margin: 0 0 10px; padding-bottom: 4px; border-bottom: 1px solid rgba(94,234,212,.8); color: #fff; font-family: "Bahnschrift", "Arial Narrow", Arial, sans-serif; font-size: clamp(15px, 4vw, 26px); font-style: italic; font-weight: 700; letter-spacing: .22em; text-shadow: 0 2px 10px rgba(0,0,0,.7); text-transform: uppercase; }
     h1 { max-width: 620px; margin: 0; font-size: clamp(30px, 8vw, 52px); line-height: 1.2; }
-    .lead { max-width: 560px; margin: 16px 0 24px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .lead { max-width: 560px; margin: 16px 0 24px; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.7; }
     rt { font-size: .5em; }
     .rules-card { max-width: 620px; padding: 18px; border: 1px solid rgba(94, 234, 212, .35); border-radius: 16px; background: rgba(15, 23, 42, .82); }
     .rules-card h2 { margin: 0 0 12px; color: var(--accent); font-size: 16px; }
@@ -35,7 +35,7 @@
     button:active { transform: translateY(4px); box-shadow: 0 4px 0 rgba(13, 148, 136, .45); }
     @media (orientation: landscape) and (max-height: 500px) {
       .start-screen { padding: 10px max(16px, env(safe-area-inset-left)); }
-      .start-eyebrow { margin-bottom: 4px; font-size: 9px; }
+      .start-eyebrow { margin-bottom: 4px; font-size: 12.5px; }
       h1 { font-size: 25px; }
       .lead { margin: 6px 0 10px; font-size: 12px; }
       .rules-card { padding: 9px 12px; }
@@ -51,7 +51,7 @@
     }
     @media (orientation: landscape) and (max-height: 340px) {
       .start-screen { padding-top: 3px; padding-bottom: 3px; }
-      .start-eyebrow { margin-bottom: 1px; font-size: 7px; }
+      .start-eyebrow { margin-bottom: 1px; font-size: 10px; }
       h1 { font-size: 20px; line-height: 1.05; }
       .lead { margin: 3px 0 5px; font-size: 9px; line-height: 1.25; }
       .rules-card { padding: 5px 9px; }
@@ -65,13 +65,14 @@
 </head>
 <body>
   <main class="start-screen">
-    <p class="start-eyebrow">FAMILY BIKE QUIZ</p>
-    <h1><ruby>親子<rt>おやこ</rt></ruby>でチャレンジ！<br><ruby>自転車<rt>じてんしゃ</rt></ruby>ルールクイズ</h1>
+
+    <h1><ruby>親子<rt>おやこ</rt></ruby>で！<br>サイク ✕ リンク</h1>
+   <p class="start-eyebrow">CYCLE X LINK</p>
     <p class="lead"><ruby>親子<rt>おやこ</rt></ruby>で<ruby>同<rt>おな</rt></ruby>じ<ruby>答<rt>こた</rt></ruby>えを<ruby>選<rt>えら</rt></ruby>んで、<ruby>息<rt>いき</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>称号<rt>しょうごう</rt></ruby>をゲットしよう。</p>
     <section class="rules-card" aria-labelledby="rules-title">
       <h2 id="rules-title">あそびかた</h2>
       <ul>
-        <li><span>クイズは<ruby>時間制限<rt>じかんせいげん</rt></ruby>なしの10<ruby>問<rt>もん</rt></ruby>です。<ruby>子<rt>こ</rt></ruby>、<ruby>親<rt>おや</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>にピンを<ruby>置<rt>お</rt></ruby>き、それぞれ<ruby>決定<rt>けってい</rt></ruby>を<ruby>押<rt>お</rt></ruby>します。</span></li>
+        <li><span>クイズは<ruby>時間制限<rt>じかんせいげん</rt></ruby>なしの10<ruby>問<rt>もん</rt></ruby>です。<ruby>子<rt>こ</rt></ruby>、<ruby>親<rt>おや</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>にコインを<ruby>置<rt>お</rt></ruby>き、それぞれ<ruby>決定<rt>けってい</rt></ruby>を<ruby>押<rt>お</rt></ruby>します。<ruby>決定前<rt>けっていまえ</rt></ruby>ならコインを<ruby>移動<rt>いどう</rt></ruby>して<ruby>答<rt>こた</rt></ruby>えを<ruby>変<rt>か</rt></ruby>えられます。</span></li>
         <li><span><ruby>子<rt>こ</rt></ruby>の<ruby>回答<rt>かいとう</rt></ruby>は、<ruby>親<rt>おや</rt></ruby>のターンでは<ruby>表示<rt>ひょうじ</rt></ruby>されません。</span></li>
         <li><span>2<ruby>人<rt>にん</rt></ruby>とも<ruby>同<rt>おな</rt></ruby>じ<ruby>正解<rt>せいかい</rt></ruby>なら＋3<ruby>点<rt>てん</rt></ruby>、<ruby>片方<rt>かたほう</rt></ruby>だけ<ruby>正解<rt>せいかい</rt></ruby>なら＋1<ruby>点<rt>てん</rt></ruby>です。</span></li>
         <li><span><ruby>得点<rt>とくてん</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じて、<ruby>称号<rt>しょうごう</rt></ruby>がひよっこから<ruby>神<rt>かみ</rt></ruby>へ<ruby>進<rt>すす</rt></ruby>みます。</span></li>
